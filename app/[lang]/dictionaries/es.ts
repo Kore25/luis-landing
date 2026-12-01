@@ -1,0 +1,138 @@
+import type { Dictionary } from "./en";
+
+const es: Dictionary = {
+  meta: {
+    title: "Luis De La Torre · Ingeniero Full-Stack",
+    description:
+      "Ingeniero full-stack con más de 11 años creando productos para banca, bienes raíces, ciencias de la vida, fintech y e-commerce. Node.js, TypeScript, AWS serverless y debilidad por las integraciones empresariales complicadas.",
+  },
+  nav: { work: "Proyectos", how: "Cómo trabajo", experience: "Experiencia", contact: "Contacto" },
+  languageLabel: "Idioma",
+  hero: {
+    status: "Disponible para nueva chamba (y para un cafecito)",
+    titleBefore: "Convierto ",
+    titleEm: "reglas de negocio enredadas",
+    titleAfter: " en software que simplemente jala.",
+    lede: "Llevo más de 11 años haciendo productos para banca, bienes raíces, ciencias de la vida, fintech y e-commerce. Lo que más me late es poner a platicar sistemas que nunca se llevaron bien (Salesforce, Oracle, proveedores de pago y de identidad) con Node.js, TypeScript y AWS.",
+    ctaWork: "Échale un ojo a mi trabajo",
+    ctaCv: "Descarga mi CV (PDF)",
+  },
+  glance: {
+    label: "En corto",
+    items: [
+      { label: "Experiencia", value: "11+ años, full-stack" },
+      { label: "Busco", value: "Senior Full-Stack / Backend" },
+      { label: "Ando en", value: "Guadalajara, MX · CST" },
+      { label: "Modalidad", value: "Remoto, sin broncas con horario de EE. UU." },
+      { label: "Idiomas", value: "Español (nativo), inglés" },
+    ],
+  },
+  proof: {
+    label: "Equipos que me confiaron su producto",
+    stats: [
+      { value: "11+", label: "años mandando código a producción" },
+      { value: "6", label: "industrias (y contando)" },
+      { value: "3", label: "integraciones empresariales domadas" },
+      { value: "100%", label: "cobertura de pruebas en los flujos que me tocaron" },
+    ],
+  },
+  work: {
+    kicker: "Proyectos destacados",
+    title: "Lo que he construido, de la servilleta a producción",
+    intro: "Tres proyectos recientes, contados desde el lado del producto. Sin tanto rollo técnico, lo prometo.",
+    labels: { problem: "El reto", shipped: "Lo que construí", impact: "Cómo nos fue", with: "Hice equipo con:" },
+    cases: [
+      {
+        company: "Azenta",
+        period: "vía Wizeline · 2026 a hoy",
+        industry: "Ciencias de la vida",
+        title: "De un producto en 3D a una cotización con precio, directo en Salesforce",
+        problem: "Los vendedores arman productos en 3D y necesitan precios reales y una cotización lista para mandarle al cliente.",
+        shipped: "La integración con Salesforce, cotizaciones en PDF, actualización de precios desde Oracle y dashboards de analítica, todo en un backend serverless.",
+        impact: "Entregas estables y sin sustos, de la mano con los equipos de mobile, frontend y SRE.",
+        with: "Producto, Mobile, Frontend, SRE",
+        stack: "Node.js, TypeScript, Lambda, DynamoDB, S3, SQS",
+      },
+      {
+        company: "Banco Azteca",
+        period: "vía Wizeline · 2023–2024",
+        industry: "Banca",
+        title: "Reconocimiento facial para confirmar que sí eres tú, dentro de la solicitud de crédito",
+        problem: "Validar que cada solicitante es quien dice ser, sin que el trámite se vuelva una fila del banco.",
+        shipped: "Todo el flujo de punta a punta: lógica de negocio, interfaz y la integración con un proveedor externo.",
+        impact: "100% de cobertura de pruebas unitarias, probado en campo y lanzado como parte del rediseño “María”.",
+        with: "Proveedor externo, equipo de guardias",
+        stack: "React, Node.js, Jest, Mocha",
+      },
+      {
+        company: "Realtor",
+        period: "vía Wizeline · 2024–2025",
+        industry: "Bienes raíces",
+        title: "Ayudando a la gente a encontrar renta y casa nueva en una plataforma inmobiliaria de EE. UU.",
+        problem: "Seguir haciendo crecer Rentas y Casas Nuevas sin romper lo que ya jalaba.",
+        shipped: "Nuevas funcionalidades y flujos más ágiles en microservicios con GraphQL y NestJS, además de guías de despliegue DEV/QA/PROD para que nadie tuviera que adivinar.",
+        impact: "100% del trabajo asignado entregado, con SonarQube y ESLint cachando errores antes que los usuarios.",
+        with: "Equipos de Rentas y Casas Nuevas",
+        stack: "NestJS, GraphQL, SQL/NoSQL, CircleCI, ArgoCD",
+      },
+    ],
+  },
+  how: {
+    kicker: "Cómo trabajo",
+    title: "Lo que te llevas si me sumo a tu equipo",
+    items: [
+      { title: "Me la rifo de principio a fin", body: "Lógica, interfaz, pruebas, rendimiento y despliegue. Una sola persona a quién preguntarle y que responde por el resultado." },
+      { title: "Hablo negocio y hablo código", body: "Precios, reglas de crédito, cotizaciones. Hago las preguntas incómodas desde el inicio para que los casos raros no se cuelen a producción." },
+      { title: "Uso IA, pero leo cada línea", body: "Claude Code y Copilot me ayudan a programar, depurar, probar y documentar más rápido. Un humano (yo) revisa cada cambio." },
+      { title: "Soy buena onda para trabajar", body: "Documentación clara, avances honestos y mucha empatía con producto, mobile y SRE. Conmigo las malas noticias llegan temprano, no el viernes a las 6 de la tarde." },
+    ],
+  },
+  skills: {
+    kicker: "Habilidades",
+    title: "Mi caja de herramientas de diario",
+    toolsLabel: "herramientas",
+    usedAt: "Ya las usé en",
+    prev: "Habilidades anteriores",
+    next: "Siguientes habilidades",
+    goTo: "Ir a",
+    groups: [
+      { title: "Backend", items: ["Node.js", "TypeScript", "NestJS", "Express", "GraphQL"], usedAt: "Azenta, Realtor, Paystand, Clip, Inmediatum" },
+      { title: "Cloud", items: ["AWS Lambda", "API Gateway", "DynamoDB", "S3", "SQS", "Docker", "Azure"], usedAt: "Azenta, Clip, Herbalife" },
+      { title: "Frontend", items: ["React", "Next.js", "Vue", "Angular"], usedAt: "Banco Azteca, Paystand, Clip, Herbalife, Inmediatum" },
+      { title: "Integraciones", items: ["Salesforce", "Oracle", "Microsoft Entra ID", "Proveedor de biometría"], usedAt: "Azenta, Banco Azteca" },
+      { title: "Calidad y entrega", items: ["Jest", "Mocha", "SonarQube", "ESLint", "CircleCI", "ArgoCD", "Jenkins", "GitLab CI"], usedAt: "Banco Azteca, Realtor, Clip, Paystand" },
+      { title: "IA y forma de trabajo", items: ["Claude Code", "GitHub Copilot", "Scrum", "Agile"], usedAt: "Azenta, y en equipos ágiles a lo largo de mi carrera" },
+    ],
+  },
+  experience: {
+    kicker: "Experiencia",
+    title: "11 años, 7 empresas y cero días aburridos",
+    items: [
+      { period: "2023 – hoy", company: "Wizeline", role: "Software Engineer III", note: "Azenta, Realtor, Banco Azteca" },
+      { period: "2023", company: "Herbalife", role: "Full Stack Developer II", note: "App de eventos y promociones" },
+      { period: "2022 – 2023", company: "Paystand", role: "Full Stack Developer", note: "Pagos B2B, lockbox" },
+      { period: "2021 – 2022", company: "Clip", role: "Full Stack Engineer", note: "Fintech, pagos" },
+      { period: "2018 – 2021", company: "Inmediatum", role: "Full Stack Developer", note: "APIs, microservicios, Vue" },
+      { period: "2015 – 2018", company: "Duxstar Solutions", role: "Desarrollador de software", note: "Sistemas de rutas, Android" },
+    ],
+  },
+  contact: {
+    titleBefore: "¿Buscas a alguien ",
+    titleEm: "full-stack o backend",
+    titleAfter: "? Platiquemos.",
+    body: "Mándame un mensaje y nos echamos una llamada rápida, sin compromiso.",
+    email: "Correo",
+    cv: "Descarga mi CV (PDF)",
+  },
+  ui: {
+    menu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    readMore: "… Leer más",
+    seeDetails: "… Ver detalles",
+    earlierRoles: "… Ver chambas anteriores",
+    showLess: "Ver menos",
+  },
+  footer: "Hecho con Next.js y mucho café en Guadalajara, México",
+};
+
+export default es;
