@@ -62,7 +62,7 @@ export function Header({ dict, lang }: Props) {
             <a href="#work" className={`${buttonBase} justify-center bg-coral text-ink hover:bg-peach`}>
               {hero.ctaWork}
             </a>
-            <a href={profile.cvUrl} download className={`${buttonBase} justify-center border border-white/45 hover:bg-white/10`}>
+            <a href={profile.cvUrl} download={profile.cvFileName} className={`${buttonBase} justify-center border border-white/45 hover:bg-white/10`}>
               {hero.ctaCv}
             </a>
           </div>

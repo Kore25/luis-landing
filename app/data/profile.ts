@@ -11,6 +11,7 @@ export const profile = {
   github: null as string | null,
   // Put the PDF in /public with this name. Use a public version without your home address and phone.
   cvUrl: "/cv.pdf",
+  cvFileName: "Luis-De-La-Torre-CV.pdf",
   // Put a square photo in /public (e.g. /luis.jpg) and set the path here; null shows initials.
   photo: "/luis.jpg" as string | null,
   companies: ["Azenta", "Realtor", "Banco Azteca", "Herbalife", "Paystand", "Clip"],

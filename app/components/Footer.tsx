@@ -78,7 +78,7 @@ export function Footer({ dict, lang }: Props) {
                 <span className="font-mono text-[13px] break-all">{l.text}</span>
               </a>
             ))}
-            <a href={profile.cvUrl} download className={`${buttonBase} justify-center bg-coral text-ink hover:bg-peach`}>
+            <a href={profile.cvUrl} download={profile.cvFileName} className={`${buttonBase} justify-center bg-coral text-ink hover:bg-peach`}>
               {contact.cv}
             </a>
           </div>
