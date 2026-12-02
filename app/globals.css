@@ -65,6 +65,51 @@ h4 {
   }
 }
 
+/* Proof section: animations start when the section gets .proof-run (on first scroll into view) */
+@media (prefers-reduced-motion: no-preference) {
+  .proof-run .proof-pop {
+    animation: proof-pop 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.3) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  .proof-run .proof-grow {
+    transform-origin: bottom;
+    animation: proof-grow 0.45s ease-out both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .proof-run .proof-ring {
+    animation: proof-ring 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .proof-run .proof-swap {
+    animation: proof-swap 0.35s ease-out;
+  }
+}
+
+@keyframes proof-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+
+@keyframes proof-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes proof-ring {
+  from {
+    stroke-dashoffset: 113.1;
+  }
+}
+
+@keyframes proof-swap {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
 /* Hero sky: blue → plum → mauve */
 .sunset {
   background: linear-gradient(

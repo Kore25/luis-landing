@@ -27,12 +27,15 @@ const en = {
   },
   proof: {
     label: "Teams that trusted me with their product",
-    stats: [
-      { value: "11+", label: "years shipping to production" },
-      { value: "6", label: "industries (and counting)" },
-      { value: "3", label: "enterprise integrations tamed" },
-      { value: "100%", label: "test coverage on flows I owned" },
-    ],
+    title: "Proof, not promises",
+    years: { value: 11, suffix: "+", label: "years shipping to production", from: "2015", to: "2026" },
+    industries: {
+      value: 6,
+      label: "industries (and counting)",
+      items: ["Banking", "Real estate", "Life sciences", "Healthcare", "E-commerce", "Education"],
+    },
+    integrations: { value: 8, label: "APIs and integrations tamed", items: ["Salesforce", "Oracle", "Entra ID", "Stripe", "Twilio", "Facebook", "Instagram", "Twitter"] },
+    coverage: { value: 100, suffix: "%", label: "test coverage on flows I owned", note: "Jest + Mocha" },
   },
   work: {
     kicker: "Selected work",
