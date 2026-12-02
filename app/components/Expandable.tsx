@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Props = {
   children: ReactNode;
@@ -21,9 +21,24 @@ const hideButton = { sm: "sm:hidden", md: "md:hidden" } as const;
  */
 export function Expandable({ children, more, less, showAllFrom = "md", className = "", buttonClassName = "" }: Props) {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // A link like #exp-clip may point at an item hidden behind "… Read more": open, then scroll to it.
+  useEffect(() => {
+    const reveal = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!target || !ref.current?.contains(target) || target.offsetParent !== null) return;
+      setOpen(true);
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
 
   return (
-    <div data-open={open} className={`group/exp ${className}`}>
+    <div ref={ref} data-open={open} className={`group/exp ${className}`}>
       {children}
       <button
         type="button"

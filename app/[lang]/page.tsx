@@ -15,7 +15,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <Header dict={dict} lang={lang} />
       <main>
-        <Proof dict={dict.proof} />
+        <Proof
+          dict={dict.proof}
+          caseCompanies={dict.work.cases.map((c) => c.company)}
+          timelineCompanies={dict.experience.items.map((e) => e.company)}
+        />
         <Work dict={dict.work} ui={dict.ui} />
         <HowIWork dict={dict.how} />
         <Skills dict={dict.skills} />

@@ -1,4 +1,4 @@
-import { profile } from "../data/profile";
+import { profile, slug } from "../data/profile";
 import type { Dictionary, Locale } from "../[lang]/dictionaries";
 import { Expandable } from "./Expandable";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -38,7 +38,8 @@ export function Footer({ dict, lang }: Props) {
               return (
                 <li
                   key={item.company}
-                  className={`relative border-l-2 pb-5 pl-5 text-[13px] sm:border-t-2 sm:border-l-0 sm:pt-3.5 sm:pr-3 sm:pb-0 sm:pl-0 ${
+                  id={`exp-${slug(item.company)}`}
+                  className={`relative scroll-mt-6 rounded-sm border-l-2 transition-colors duration-500 target:bg-white/10 pb-5 pl-5 text-[13px] sm:border-t-2 sm:border-l-0 sm:pt-3.5 sm:pr-3 sm:pb-0 sm:pl-0 ${
                     current ? "border-peach" : "border-white/25"
                   } ${extra}`}
                 >
