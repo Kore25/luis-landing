@@ -1,11 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
-import { profile } from "../data/profile";
+import Image from "next/image";
+import { profile, slug } from "../data/profile";
 import type { Dictionary } from "../[lang]/dictionaries";
 import { Container } from "./ui";
 
-type Props = { dict: Dictionary["proof"] };
+type Props = {
+  dict: Dictionary["proof"];
+  /** Companies with a case study in Selected work; their pill links to that card. */
+  caseCompanies: string[];
+  /** Companies on the experience timeline; the other pills link to their entry there. */
+  timelineCompanies: string[];
+};
+
+/** Where a company pill should take you: its case study, else its timeline entry, else the timeline. */
+function companyHref(name: string, caseCompanies: string[], timelineCompanies: string[]) {
+  if (caseCompanies.includes(name)) return `#work-${slug(name)}`;
+  if (timelineCompanies.includes(name)) return `#exp-${slug(name)}`;
+  return "#experience";
+}
 
 // ---------- hooks ----------
 
@@ -65,7 +79,7 @@ function CountUp({ to, run }: { to: number; run: boolean }) {
 
 // ---------- section ----------
 
-export function Proof({ dict }: Props) {
+export function Proof({ dict, caseCompanies, timelineCompanies }: Props) {
   const [ref, seen] = useSeen<HTMLElement>();
   const reduced = usePrefersReducedMotion();
   const run = seen && !reduced;
@@ -79,14 +93,19 @@ export function Proof({ dict }: Props) {
           <h2 className="font-display text-3xl font-bold text-blue sm:text-4xl">{dict.title}</h2>
         </div>
 
-        <ul className="flex flex-wrap gap-2 sm:gap-3">
+        <ul className="flex flex-wrap gap-2 sm:gap-3 lg:gap-2">
           {profile.companies.map((c, i) => (
-            <li
-              key={c}
-              style={{ "--i": i } as CSSProperties}
-              className="proof-pop rounded-full border border-rule-warm bg-white px-4 py-2 font-display text-[15px] font-semibold text-blue transition hover:-translate-y-0.5 hover:bg-blue hover:text-white sm:px-5 sm:py-2.5 sm:text-lg"
-            >
-              {c}
+            <li key={c} style={{ "--i": i } as CSSProperties} className="proof-pop">
+              <a
+                href={companyHref(c, caseCompanies, timelineCompanies)}
+                className="flex items-center gap-2 rounded-full border border-rule-warm bg-white py-1.5 pr-4 pl-1.5 font-display text-[15px] font-semibold text-blue transition hover:-translate-y-0.5 hover:bg-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue sm:gap-2.5 sm:py-2 sm:pr-5 sm:pl-2 sm:text-lg lg:gap-2 lg:py-1.5 lg:pr-3.5 lg:pl-1.5 lg:text-base"
+              >
+                {/* White tile keeps logos with their own background readable on the blue hover state. */}
+                <span className="grid size-7 flex-none place-items-center overflow-hidden rounded-full bg-white ring-1 ring-rule-warm sm:size-8 lg:size-7">
+                  <Image src={`/logos/${slug(c)}.png`} alt="" width={32} height={32} className="size-5 object-contain sm:size-6 lg:size-5" />
+                </span>
+                {c}
+              </a>
             </li>
           ))}
         </ul>

@@ -1,4 +1,5 @@
 import type { Dictionary } from "../[lang]/dictionaries";
+import { slug } from "../data/profile";
 import { Expandable } from "./Expandable";
 import { Container, SectionHead } from "./ui";
 
@@ -16,7 +17,8 @@ export function Work({ dict, ui }: { dict: Dictionary["work"]; ui: Dictionary["u
           {dict.cases.map((c) => (
             <article
               key={c.company}
-              className="grid gap-3 rounded-2xl border border-rule bg-white p-5 sm:p-6 lg:grid-cols-[190px_1fr] lg:gap-6"
+              id={`work-${slug(c.company)}`}
+              className="grid scroll-mt-6 gap-3 rounded-2xl border border-rule bg-white p-5 transition-shadow duration-500 target:border-coral target:shadow-[0_0_0_3px_rgba(246,114,128,0.25)] sm:p-6 lg:grid-cols-[190px_1fr] lg:gap-6"
             >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 lg:block">
                 <h3 className="font-display text-lg font-semibold text-blue">{c.company}</h3>

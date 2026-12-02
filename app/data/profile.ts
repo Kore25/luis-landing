@@ -14,5 +14,10 @@ export const profile = {
   cvFileName: "Luis-De-La-Torre-CV.pdf",
   // Put a square photo in /public (e.g. /luis.jpg) and set the path here; null shows initials.
   photo: "/luis.jpg" as string | null,
-  companies: ["Azenta", "Realtor", "Banco Azteca", "Herbalife", "Paystand", "Clip"],
+  companies: ["Wizeline", "Azenta", "Realtor", "Banco Azteca", "Herbalife", "Paystand", "Clip"],
 };
+
+/** URL-safe id part for a company name, e.g. "Banco Azteca" -> "banco-azteca". */
+export function slug(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
