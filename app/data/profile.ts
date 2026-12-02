@@ -7,7 +7,7 @@ export const profile = {
   currentRole: "Software Engineer III · Wizeline",
   email: "me@ldelatorre.com",
   // Set these to a full URL to show them in the contact section; null hides the row.
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/luis-carlos-de-la-torre-flores-7303b3b0/" as string | null,
   github: null as string | null,
   // Put the PDF in /public with this name. Use a public version without your home address and phone.
   cvUrl: "/cv.pdf",

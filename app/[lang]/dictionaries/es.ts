@@ -29,12 +29,15 @@ const es: Dictionary = {
   },
   proof: {
     label: "Equipos que me confiaron su producto",
-    stats: [
-      { value: "11+", label: "años mandando código a producción" },
-      { value: "6", label: "industrias (y contando)" },
-      { value: "3", label: "integraciones empresariales domadas" },
-      { value: "100%", label: "cobertura de pruebas en los flujos que me tocaron" },
-    ],
+    title: "Hechos, no choros",
+    years: { value: 11, suffix: "+", label: "años mandando código a producción", from: "2015", to: "2026" },
+    industries: {
+      value: 6,
+      label: "industrias (y contando)",
+      items: ["Banca", "Bienes raíces", "Ciencias de la vida", "Salud", "E-commerce", "Educación"],
+    },
+    integrations: { value: 8, label: "APIs e integraciones domadas", items: ["Salesforce", "Oracle", "Entra ID", "Stripe", "Twilio", "Facebook", "Instagram", "Twitter"] },
+    coverage: { value: 100, suffix: "%", label: "cobertura de pruebas en los flujos que me tocaron", note: "Jest + Mocha" },
   },
   work: {
     kicker: "Proyectos destacados",
